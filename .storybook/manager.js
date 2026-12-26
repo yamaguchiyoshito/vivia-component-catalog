@@ -3,7 +3,7 @@ import { create } from 'storybook/theming/create'
 
 addons.setConfig({
   layoutCustomisations: {showPanel: () => false},
-  sidebar: {showRoots: false},
+  sidebar: {showRoots: true},
   theme: create({
     base: 'light',
     brandTitle: 'vivia. 見本帳',

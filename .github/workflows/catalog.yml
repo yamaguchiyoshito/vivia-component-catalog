@@ -24,11 +24,13 @@ jobs:
       - run: npm test
       - name: Verify pinned vivia-ui releases
         run: npm run materialize
+      - run: npm run products
       - name: Prepare Chromium and check Japanese fonts
         run: |
           npx playwright install --with-deps --only-shell chromium
           test -n "$(fc-list :lang=ja family)"
       - run: npm run build
+      - run: npm run previews
       - name: Test interactions and compare pixels
         run: npm run verify
       - uses: actions/upload-artifact@v4

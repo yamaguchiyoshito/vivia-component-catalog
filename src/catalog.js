@@ -1,3 +1,4 @@
+import {gallery} from './atlas/home.js'
 import pins from '../ui.lock.json'
 import { renderMotion } from './motion.js'
 import { renderSample } from './samples.js'
@@ -31,6 +32,7 @@ function header(kind, slot) {
   return `<header class="mast">
     ${link('overview', '<span class="wordmark">vivia<span>.</span></span> <span class="signature">Component catalog</span>')}
     <div class="prefs">
+      ${overview ? link('changes','配布版の比較') : ''}
       ${overview || kind === 'changes' ? `<a class="version" href="${release('current')}" target="_blank" rel="noopener">v${pins.current.version} ↗</a>` :
         `<select aria-label="配布版" data-testid="edition">${Object.entries(pins).map(([key, pin]) =>
           `<option value="${key}" ${slot === key ? 'selected' : ''}>${key === 'current' ? '現行' : '前版'} v${pin.version}</option>`).join('')}</select>`}
@@ -42,18 +44,12 @@ function header(kind, slot) {
   </header>`
 }
 
-function overview(surface, ui, signal, frozen) {
-  surface.innerHTML = `<div class="hero">
-    <div class="intro"><span class="eyebrow">vivia-ui　/　01 — 06</span>
-      <h1>操作と風景の<br>見本帳</h1>
-      <p>読む、探す、眺める。<br>vivia. の画面をつくる部品を、昼と夜の風景の中で試せます。</p>
-      ${link('changes', '配布版の違いを見る　→')}
-    </div>
-    <div class="hero-art"></div>
-  </div>
+function overview(surface) {
+  surface.innerHTML = `<div data-gallery></div>
+  <h2>共通UIの配布版を比べる</h2>
   <nav class="chapters" aria-label="作例">${keys.slice(0,6).map(k => link(k,
     `<span class="idx">${number(k)}</span><span><b>${chapters[k][0]}</b><small>${chapters[k][1]}</small></span><i aria-hidden="true">↗</i>`)).join('')}</nav>`
-  renderMotion(surface.querySelector('.hero-art'), ui, signal, 'motion', frozen)
+  gallery(surface.querySelector('[data-gallery]'))
 }
 
 function changes(surface) {
@@ -134,7 +130,7 @@ class Catalog extends HTMLElement {
       if (signal.aborted) return
       if (missing) {
         surface.innerHTML = '<p class="notice" role="status">この版には操作部品がありません。現行版を選ぶと試せます。</p>'
-      } else if (home) overview(surface,ui,signal,this.frozen)
+      } else if (home) overview(surface)
       else if (kind === 'changes') changes(surface)
       else if (['motion','fullscreen'].includes(kind)) renderMotion(surface,ui,signal,kind,this.frozen)
       else renderSample(surface,kind,ui)

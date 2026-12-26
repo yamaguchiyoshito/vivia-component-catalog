@@ -1,3 +1,4 @@
+import {download as pinnedFile} from './products.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
@@ -14,6 +15,7 @@ const groups = {
 };
 
 async function download(url) {
+  if (url.startsWith('https://raw.githubusercontent.com/')) return pinnedFile(url);
   const response = await fetch(url, {signal: AbortSignal.timeout(30000)});
   if (!response.ok) throw Error('HTTP ' + response.status + ' for ' + url);
   return Buffer.from(await response.arrayBuffer());
