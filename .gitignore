@@ -4,3 +4,4 @@ public/ui/
 .materialize-*/
 evidence/
 *.log
+public/lp/

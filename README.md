@@ -1,8 +1,30 @@
-# vivia. 操作と風景の見本帳
+# vivia. 表現と操作の見本帳
 
-[Storybook を開く](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/vivia--overview) · [画面を比較する](https://yamaguchiyoshito.github.io/vivia-component-catalog/verification/) · [検証結果 JSON](https://yamaguchiyoshito.github.io/vivia-component-catalog/verification/report.json) · [CI](https://github.com/yamaguchiyoshito/vivia-component-catalog/actions/workflows/catalog.yml)
+[見本帳を開く](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/vivia--overview)　｜　[全作例の一覧](docs/inventory.md)　｜　[製品の更新手順](docs/products.md)　｜　[共通UIの新旧比較](https://yamaguchiyoshito.github.io/vivia-component-catalog/verification/)
 
-[vivia-ui](https://github.com/yamaguchiyoshito/vivia-ui) の配布物を組み合わせて試す独立した Storybook。見本帳から6つの作例を選び、右上で昼・夜と配布版を切り替える。「配布版の比較」ではファイルの一致と画面の一致を別々に確認できる。
+**「画面」から、使われている部品と表現をたどる。** 見本帳で製品を選ぶか、分類内で「雨景」「光」「抜粋」などを検索する。Storybook には7分類54作例と、見本帳・配布版の比較を合わせた56件がある。以前の8件の URL は引き続き有効。
+
+| 分類 | 件数 | 例 |
+|---|---:|---|
+| 01 基礎 | 3 | [余白・形](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/vivia--tokens)、文字、時間 |
+| 02 操作部品 | 3 | [ボタンとアイコン](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/vivia--controls)、入力、全画面 |
+| 03 構成部品 | 7 | [雨景の焦点](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/level-3--depth)、光の停止、図の除外 |
+| 04 操作パターン | 4 | [必要なときに開く](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/level-4--progress) などの対比 |
+| 05 表現 | 7 | [光と雨](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/level-5--weather)、霧と遠近、波紋と引き波 |
+| 06 画面 | 25 | [LP 3場面](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-lp--cover)、[Reader 18体験](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-reader--rain)、[App](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-app--app-review) と [Capture](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-capture--capture-preview) の合成例各2件 |
+| 07 体験の流れ | 5 | [表紙から一節へ](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/level-7--read)、保留と再開、転記前の確認 |
+
+## 見本と公開画面の使い分け
+
+- 各製品が `catalog/stories` ブランチで作例の名前、構成部品、表現、操作の説明を管理する。実装本体と製品データは各製品に残す。Catalog は複数の製品を比較できるように操作例を実装する。掲載自体は部品を共通化する判断を伴わない。
+- 画面の初期表示は手元で動く見本。LP は固定コミットの写真・シンボル・ライセンスを使用する。Reader は合成した短文や件数を使う。体験の流れは作例を順番に切り替え、入力・選択・記事を次の作例に引き渡さない。
+- LP・Reader の「公開画面を見る」でのみ、公開サイトを sandbox 付きのフレームに読み込む。公開中の版は見本の参照版と異なる場合がある。外部画像やフォーカスなど、埋め込みで制約がある機能は「別タブで開く」で確認する。公開先の内容は Catalog の配布物や検証画像には保存しない。
+- App と Capture は架空の操作例のみ。アカウント、記録、実装、認証情報は読み込まない。アプリへの保存・転記・インストールは行わない。
+- 製品の更新は[照合とレビュー](docs/products.md)を経て反映する。公開2製品の対象ファイルを毎日照合する。非公開製品の確認は製品担当のローカルで実施し、公開 CI からは接続しない。
+
+## 共通UIの回帰検査
+
+[vivia-ui](https://github.com/yamaguchiyoshito/vivia-ui) の配布物を使い、昼・夜と配布版を切り替えて比較する。以下の6作例を対象に旧版との差分を判定する。製品の操作例は個別の振る舞いとリンク、表示幅、通信の有無を別に検査する。
 
 | 作例 | 確認できること |
 | --- | --- |
@@ -29,11 +51,15 @@ Node.js 22.12 以上、npm、日本語フォントが必要。
 ```sh
 npm ci
 npm run materialize
+npm run products
 npx playwright install --with-deps --only-shell chromium
 npm test
 npm run build
+npm run previews
 npm run verify
 ```
+
+作例の定義を変更したら `npm run stories` で Storybook の登録と一覧を再生成する。`npm run previews` は合成例だけを Chromium で撮影し、一覧用の画像を作る。開発サーバーの一覧では代わりに文字を表示する。
 
 開発中は取得後に `npm run storybook` で起動する。開発画面の比較リンクは公開中の結果を指す。手元の結果は検証後に `evidence/index.html` で確認できる。公開版全体の確認には `python3 -m http.server 6007 -d storybook-static` を使う。
 

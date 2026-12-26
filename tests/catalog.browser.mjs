@@ -11,7 +11,7 @@ const pins = JSON.parse(readFileSync('ui.lock.json'))
 const evidence = resolve('evidence')
 const reportDir = resolve('storybook-static/verification')
 const rows = JSON.parse(readFileSync('storybook-static/index.json')).entries
-assert.equal(Object.keys(rows).length, 8)
+assert.equal(Object.keys(rows).length, 56)
 for (const [slot, release] of Object.entries(pins)) {
   for (const [name, digest] of Object.entries(release.sha256)) {
     if (!/\.(css|js)$/.test(name)) continue

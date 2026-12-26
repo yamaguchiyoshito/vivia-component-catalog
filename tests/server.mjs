@@ -6,7 +6,7 @@ import {once} from 'node:events'
 export async function serve() {
   const root = resolve('storybook-static')
   const prefix = '/vivia-component-catalog/'
-  const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript',
+  const mime = {'.webp':'image/webp','.jpg':'image/jpeg','.txt':'text/plain','.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript',
     '.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.png':'image/png',
     '.woff2':'font/woff2','.woff':'font/woff','.ico':'image/x-icon'}
   const server = createServer(async (req,res) => {
