@@ -5,3 +5,7 @@ public/ui/
 evidence/
 *.log
 public/lp/
+
+.products/
+.sites/
+public/runtime/

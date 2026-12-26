@@ -2,7 +2,7 @@
 
 [見本帳を開く](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/vivia--overview)　｜　[配布版の比較](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/vivia--changes)　｜　[更新手順](products.md)
 
-作例は実装の特徴を切り出した操作例。LP と Reader は「公開画面を見る」で実際の公開先も確認できる。App と Capture は架空の内容だけを使用する。
+部品・表現・画面・体験で同じ製品の実装を使用。公開版は LP と Reader の公開先を直接表示する。Capture は製品のプレビューを架空の下書きで操作できる。App はローカル版で製品本体を使用する。
 
 ## 01　基礎
 
@@ -20,10 +20,10 @@
 
 | 作例 | 関連画面 | 確認すること |
 |---|---|---|
-| [一節のカード](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/level-3--excerpt) | Reader 試読 | 本文を開く前に、一節だけで読むかどうかを決められる。 |
+| [試読の一節](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/level-3--excerpt) | Reader 試読 | 本文を開く前に、一節だけで読むかどうかを決められる。 |
 | [雨景の焦点](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/level-3--depth) | Reader 雨景 | 距離を選ぶと、三層のうち一つだけが鮮明になる。 |
-| [駅と隣接する駅](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/level-3--route) | Reader 路線 | 一つの駅を選び、その前後にある記事だけを示す。 |
-| [光の停止と再開](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/level-3--light) | LP 表紙 | 写真を固定し、光量だけを変える。停止すると、その瞬間の明るさを保つ。 |
+| [駅と隣接する駅](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/level-3--route) | Reader 路線 | 記事を一つ選び、路線の中でつながる駅をたどる。 |
+| [光の停止と再開](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/level-3--light) | LP 表紙 | 写真を固定し、光量だけを変える。動きを減らす設定のときは停止ボタンを表示しない。 |
 | [読み方の選択](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/level-3--choice) | LP 二つの読み方 | 二つの入口で、次にできることを先に見せる。 |
 | [時点切り替え](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/level-3--time) | App 関心の手帖・時点比較 | 同じ問いに対する見方を、日付ごとに切り替える。 |
 | [図の除外と復元](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/level-3--figure) | Capture 会話と図の転記プレビュー | 文章を残したまま、図を転記候補から外し、必要なら元に戻す。 |
@@ -54,7 +54,7 @@
 | 製品 | 画面 | 構成部品 | 表現 | 操作 |
 |---|---|---|---|---|
 | LP | [表紙](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-lp--cover) | 光の停止・再開ボタン | 水面に差す光 | 光を止めて再開するか、「読む」から二つの読み方を試せます。 |
-| LP | [二つの読み方](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-lp--routes) | 写真付きの読み方選択 | 木漏れ日と雨の対比 | 写真を押すと架空の一例が開きます。同じ写真をもう一度押すと閉じます。 |
+| LP | [二つの読み方](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-lp--routes) | 写真付きの読み方選択 | 木漏れ日と雨の対比 | 「試読」か「雨景」の写真を選び、読みに進みます。 |
 | LP | [転記の導入](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-lp--install) | 導入手順の開閉 | 見出しと解説の二段組み | 「転記ツールの導入手順」で説明を開閉できます。インストールや転記は行いません。 |
 | Reader | [試読](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-reader--shidoku) | 試読の紙面 | 一節の余白 | 本文を開き、次の一節に送る。 |
 | Reader | [路線](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-reader--rail) | 駅の選択 | 路線網 | 駅を選ぶと、そこにつながる路線が濃くなる。 |
@@ -71,12 +71,12 @@
 | Reader | [庭](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-reader--garden) | 話題の石 | 石庭の手入れ | 石を選んで記事数と最後の手入れを確かめる。 |
 | Reader | [書架](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-reader--shoka) | 一冊の抜粋 | 背表紙の連なり | 背表紙を選び、手前の紙片を読み替える。 |
 | Reader | [道筋](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-reader--trail) | 経由地の送り | 記事間の経路 | 前後の地点へ移り、つながりを順に確かめる。 |
-| Reader | [浮島](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-reader--islands) | 接続の仮置き | 孤島と接続候補 | 候補を替えて点線を結ぶ。作例の外には保存されない。 |
-| Reader | [発見](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-reader--discovery) | 二つの間のボタン | 衝突の手前の余白 | 「ぶつける」で問いの見本を表示します。クリップボードには書き込みません。 |
-| Reader | [観測](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-reader--observe) | 観測期間の切替 | 日別の横棒 | 期間を切り替えて、合成した集計の違いを確認する。 |
-| App | [関心の手帖・時点比較](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-app--app-timeline) | 時点切り替え | 重なる稜線 | 日付を選び、見出しと手がかりの数を見比べてください。 |
-| App | [候補の保留と再開](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-app--app-review) | 候補の状態と判断 | 見開きの手帖 | 「保留する」から「再開する」へ進み、承認後の見直しも試せます。 |
-| Capture | [会話と図の転記プレビュー](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-capture--capture-preview) | 図の除外と復元 | 図と本文の組版 | 図を外すか戻してから、「内容を確認する」で転記の対象を確認できます。 |
+| Reader | [浮島](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-reader--islands) | 接続の仮置き | 孤島と接続候補 | 「次へ」で記事を送り、接続候補を選びます。 |
+| Reader | [発見](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-reader--discovery) | 二つの間のボタン | 衝突の手前の余白 | 二つの題名が止まったら「ぶつける」で問いをコピーします。前の組にも戻れます。 |
+| Reader | [観測](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-reader--observe) | 観測期間の切替 | 日別の横棒 | 期間を切り替えて、公開された集計の違いを確認します。 |
+| App | [関心の手帖・時点比較](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-app--app-timeline) | 時点切り替え | 重なる稜線 | 二つの過去の日付を切り替え、一覧と手がかりの数を比べます。 |
+| App | [候補の保留と再開](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-app--app-review) | 候補の状態と判断 | 見開きの手帖 | 一覧で候補を選び、「保留する」から「再開する」へ進みます。承認後の見直しも試せます。 |
+| Capture | [会話と図の転記プレビュー](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-capture--capture-preview) | 図の除外と復元 | 図と本文の組版 | 図を削除し、戻す操作で図の数とプレビューを確認します。 |
 | Capture | [読書ノートの選択と確認](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-capture--capture-kindle) | ハイライトの一括選択 | 余白の書き込み | 引用を選び、取得内容の確認にチェックを入れると転記予定の本文を読めます。 |
 
 ## 07　体験の流れ

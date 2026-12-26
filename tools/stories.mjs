@@ -30,7 +30,7 @@ const url = 'https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/s
 const inventory=[
   '# vivia. 作例一覧', '',
   '[見本帳を開く]('+url+'vivia--overview)　｜　[配布版の比較]('+url+'vivia--changes)　｜　[更新手順](products.md)', '',
-  '作例は実装の特徴を切り出した操作例。LP と Reader は「公開画面を見る」で実際の公開先も確認できる。App と Capture は架空の内容だけを使用する。',''
+  '部品・表現・画面・体験で同じ製品の実装を使用。公開版は LP と Reader の公開先を直接表示する。Capture は製品のプレビューを架空の下書きで操作できる。App はローカル版で製品本体を使用する。',''
 ]
 for(const level of [1,2,3,4,5,6,7]){
   inventory.push('## '+levelName(level),'')

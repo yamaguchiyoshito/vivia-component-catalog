@@ -1,0 +1,34 @@
+@import url("vivia-controls.css") layer(vivia-ui);
+:root {
+  --vds-color-primary:#245b4c;
+  --vds-color-control-border:var(--vds-color-primary);
+  --vds-radius-control:6px;
+  --vds-color-focus:#a76b13;
+}
+:root{font-family:"Hiragino Sans","Yu Gothic",system-ui,sans-serif;color:#1c302d;background:#f2f5f2;font-size:16px;line-height:1.65}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:840px;margin:0 auto;padding:0 28px}
+header{background:#173f37;color:#fff}.mast{display:flex;align-items:center;gap:18px;height:60px;font-size:14px}.brand{font:650 28px Georgia,serif}
+main.wrap{padding-top:32px;padding-bottom:70px}h1{font-size:clamp(23px,4vw,32px);margin:0 0 6px}p{margin:9px 0}.dest{margin:0 0 20px;color:#47635a}.dest strong{margin-left:12px}
+form,.message,details{background:#fff;border:1px solid #cbd7d0;border-radius:10px;padding:20px 24px}label:not(.check){display:block;font-weight:650;margin-bottom:6px}
+.vv-input {
+  --vds-color-control-border:#92a79c;
+  width:100%;
+  max-width:none;
+  padding:9px 12px;
+  background:revert;
+}
+.check{display:flex;align-items:center;gap:6px;margin:12px 0}
+.vv-button,.vv-input{touch-action:auto}
+.vv-button,.actions a{font-weight:600;padding:9px 15px}
+.vv-primary:hover:not(:disabled){background:var(--vds-color-primary);color:white}
+.actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.actions a{cursor:pointer;border:1px solid var(--vds-color-control-border);border-radius:var(--vds-radius-control);background:white;color:#204e43}
+.note,#status,.summary,#copy-status{font-size:14px}.note{color:#486155}#status:empty{display:none}#status.error{color:#9c3028}
+#warnings{background:#fff6df;padding:12px 18px 12px 35px;border-left:3px solid #a97317;font-size:14px}.summary{font-weight:650;margin:28px 0 9px;color:#4e695f}
+.message{margin-bottom:12px}.message h2{font-size:15px;color:#176752;margin:0 0 12px}textarea.text,textarea.caption{display:block;width:100%;margin:9px 0;padding:6px 9px;font:inherit;line-height:inherit;color:inherit;background:#fbfcfb;border:1px solid #dfe7e2;border-radius:6px;resize:vertical;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}textarea.caption{font-size:14px;color:#4a6258;margin:5px 0 0}textarea.text:hover,textarea.caption:hover{border-color:#92a79c}textarea.text:focus,textarea.caption:focus{background:#fff;border-color:#245b4c}textarea[readonly]{background:transparent;border-color:transparent;resize:none}.edit-tools{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}#edit-note{margin:0 0 4px;flex:1 1 320px}button.secondary{background:#fff;color:#204e43;font-size:14px;padding:7px 13px;white-space:nowrap}#edit-status:empty{display:none}#edit-status.error{color:#9c3028}
+figure{margin:16px 0}figure.removed{border-left:3px solid #cbd7d0;padding-left:12px}.fig-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px}.fig-note{margin:0;font-size:14px;color:#486155}figure img{max-width:100%;max-height:75vh;object-fit:contain;display:block;border:1px solid #d4ded8;border-radius:4px}
+details{margin-top:23px;font-size:14px}summary{cursor:pointer;font-weight:650}#files{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:10px}a{color:#175a4d}
+:focus-visible{outline-offset:2px}
+:focus-visible:not(.vv-input,.vv-button){outline:3px solid var(--vds-color-focus)}[hidden]{display:none!important}
+@media(max-width:600px){.wrap{padding:0 14px}form,.message,details{padding:16px}}
+#recent{margin-top:32px}#recent h2{font-size:19px}#draft-list{padding-left:22px}#draft-list li{margin:8px 0;overflow-wrap:anywhere}

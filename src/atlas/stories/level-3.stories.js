@@ -2,7 +2,7 @@
 import {renderAtlas} from '../view.js'
 
 export default {title:"見本帳/03　構成部品",id:"level-3"}
-export const Excerpt = {name:"一節のカード", render:()=>renderAtlas("excerpt")}
+export const Excerpt = {name:"試読の一節", render:()=>renderAtlas("excerpt")}
 export const Depth = {name:"雨景の焦点", render:()=>renderAtlas("depth")}
 export const Route = {name:"駅と隣接する駅", render:()=>renderAtlas("route")}
 export const Light = {name:"光の停止と再開", render:()=>renderAtlas("light")}
