@@ -8,4 +8,4 @@ export const Density = {name:"霧と遠近", render:()=>renderAtlas("density")}
 export const Stars = {name:"星と星群", render:()=>renderAtlas("stars")}
 export const Layers = {name:"時間の断面", render:()=>renderAtlas("layers")}
 export const Land = {name:"島と庭", render:()=>renderAtlas("land")}
-export const Order = {name:"背表紙と紙面", render:()=>renderAtlas("order")}
+export const Order = {name:"選ぶ棚と偶然の組", render:()=>renderAtlas("order")}

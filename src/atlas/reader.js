@@ -83,9 +83,18 @@ function islands(i,linked) {
     `<span class="vr-spot vr-tile" style="${place(20,47)}">${title(0)}</span><span class="vr-spot vr-tile" style="${place(77,47)}">${title(i+2)}</span>`,'vr-dots')+
     foot(linked?'作例の中で接続しました。':line(i+2))+row(btn('next','別の候補'),btn('toggle',linked?'取り消す':'仮に結ぶ',linked))
 }
-function compare(i,origin) {
-  return `<div class="vr-pair">${[origin,i].map((p,j)=>`<article><small>${j?'比較する記事':'起点の記事'}</small><h3>${title(p)}</h3><p>${line(p)}</p></article>`).join('')}</div>`+
-    row(btn('next','次の候補'),btn('origin','右を起点にする'))
+// Authored pairs are repeatable in the catalog. Never read a real article or touch the clipboard.
+function compare(i,duration) {
+  const [a,b]=[[1,7],[6,3],[5,2]][i]
+  const entry=n=>`<article><h3>${title(n)}</h3><p>${line(n)}</p></article>`
+  return `<div class="vr-pair" style="--approach:${duration}ms">
+    ${entry(a)}
+    <button type="button" data-vr-key="collide" class="vr-gap" aria-expanded="false" aria-label="ぶつける。問いの見本を開く"><span>ぶつける</span></button>
+    ${entry(b)}
+  </div><div class="vr-question" hidden>
+    「${title(a)}」から「${title(b)}」を、その逆からも読んでください。かみ合わない点を一つ残し、片方だけでは生まれない問いを一つ挙げてください。
+  </div>`+row('<button type="button" class="vr-btn" data-vr-key="prev" aria-label="前の組" '+(i===0?'disabled':'')+'>←</button>',
+    '<button type="button" class="vr-btn" data-vr-key="next" aria-label="次の組" '+(i===2?'disabled':'')+'>→</button>')
 }
 function observe(i) {
   const counts=[5,17,11,24,32,9,16].slice(i===0?-3:0)
@@ -169,15 +178,15 @@ export function renderReader(root,id,signal) {
   const study = readerScreens.find(item=>item.id===id)
   if(!study) throw new Error('Unknown Reader study')
   if(signal?.aborted) return
-  let i=id==='discovery'?2:id==='galaxy'?2:0
-  let open=false, dense=false, origin=0, step=0, picks=[], fragment=-1
+  let i=id==='galaxy'?2:0
+  let open=false, dense=false, seen=0, duration=2400, step=0, picks=[], fragment=-1
   const renderers = {
     shidoku:()=>paper(i,open), rail:()=>rail(i), map:()=>map(i,open,fragment),
     strata:()=>strata(i), zukan:()=>cards(i,dense,open), wandering:()=>walk(i),
     rain:()=>rain(i), ripple:()=>pond(i), shoreline:()=>beach(i,step), sky:()=>sky(picks),
     galaxy:()=>galaxy(i), fog:()=>mist(i,open), garden:()=>garden(i),
     shoka:()=>shelf(i), trail:()=>trail(i), islands:()=>islands(i,open),
-    discovery:()=>compare(i,origin), observe:()=>observe(i)
+    discovery:()=>compare(i,duration), observe:()=>observe(i)
   }
   const panel = document.createElement('section')
   panel.className='vr-pane'
@@ -191,19 +200,27 @@ export function renderReader(root,id,signal) {
     const button=event.target.closest('[data-vr-key]')
     if(!button) return
     const key=button.dataset.vrKey
+    if(key==='collide') {
+      const example=panel.querySelector('.vr-question')
+      const expanded=example.hidden
+      example.hidden=!expanded
+      button.setAttribute('aria-expanded',String(expanded))
+      button.setAttribute('aria-label',expanded?'問いを閉じる':'ぶつける。問いの見本を開く')
+      button.querySelector('span').textContent=expanded?'問いを閉じる':'ぶつける'
+      return
+    }
     if(key==='toggle') {
       if(id==='fog' && open) i=(i+1)%pages.length
       open=!open
       fragment=-1
-    } else if(key==='prev'||key==='next'||key==='origin') {
+    } else if(key==='prev'||key==='next') {
       if(id==='shoreline') {
         step=(step+1)%3
         if(!step) i=(i+1)%pages.length
       } else {
-        if(key==='origin') origin=i
-        const count=({trail:3,wandering:5,islands:3})[id]??pages.length
+        const count=({discovery:3,trail:3,wandering:5,islands:3})[id]??pages.length
         i=(i+(key==='prev'?-1:1)+count)%count
-        if(id==='discovery' && i===origin) i=(i+1)%count
+        if(id==='discovery') { duration=i>seen?900:0; seen=Math.max(seen,i) }
         open=false
       }
     } else if(key==='wide'||key==='dense') dense=key==='dense'
@@ -220,7 +237,7 @@ export function renderReader(root,id,signal) {
     draw()
     if(!event.detail) {
       const buttons=Array.from(panel.querySelectorAll('button'))
-      const focus=buttons.find(b=>b.dataset.vrKey===key)??buttons.find(b=>b.dataset.vrKey==='toggle')??buttons[0]
+      const focus=buttons.find(b=>!b.disabled && b.dataset.vrKey===key)??buttons.find(b=>b.dataset.vrKey==='toggle')??buttons.find(b=>!b.disabled && b.getClientRects().length && getComputedStyle(b).visibility==='visible')
       focus?.focus({preventScroll:true})
     }
   },{signal})

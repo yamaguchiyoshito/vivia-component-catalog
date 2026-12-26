@@ -64,6 +64,10 @@ async function inspect(width){
     await find('[data-mode=night]').click()
     assert.equal(await find('.atlas').getAttribute('data-theme'),'night')
     if(study.level===6) {
+      if(study.id==='discovery') {
+        assert.equal(await find('.vr-pair').evaluate(el=>el.getAnimations({subtree:true}).length),0)
+        assert.ok(await find('.vr-gap').isVisible())
+      }
       const screen=byId[study.id]
       const live=external(screen)
       if(!live){

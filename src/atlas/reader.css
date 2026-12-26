@@ -79,13 +79,10 @@
 .vr-band {display:grid; grid-template-columns:56px 1fr; align-items:center; justify-items:start; padding-block:0; border:none; min-height:44px; border-radius:2px; background:color-mix(in srgb,var(--edge) var(--shade),var(--paper))}
 .vr-band time {letter-spacing:.03em; font-size:12px}
 .vr-band span {font:14px var(--type); margin-left:calc(var(--shade) / 2)}
-.vr-grid,.vr-pair {flex:1; display:grid; grid-template-columns:repeat(var(--cols,2),minmax(0,1fr)); gap:9px}
+.vr-grid {flex:1; display:grid; grid-template-columns:repeat(var(--cols,2),minmax(0,1fr)); gap:9px}
 .vr-card {text-align:left; padding:12px; border:0; border-radius:8px; font:14px/1.6 var(--type)}
 .vr-card strong {display:block; margin-bottom:8px; font-size:16px}
 .vr-card span {display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden}
-.vr-pair article {border:1px solid var(--edge); border-top:3px solid var(--moss); border-radius:10px; padding:clamp(10px,3cqw,25px); font:16px/1.9 var(--type)}
-.vr-pair article:nth-child(2) {border-top-color:#aa7b41}
-.vr-pair article small {display:block; margin-bottom:24px; font:12px system-ui,sans-serif}
 .vr-route {display:flex; width:90%; position:relative; align-self:end; justify-content:space-between}
 .vr-route::before {content:""; position:absolute; left:16.66%; width:66.66%; height:2px; top:45px; background:var(--moss); z-index:-1}
 .vr-hop {width:33.33%; min-height:auto; background:none; padding:0; border:0; border-radius:6px; font:15px var(--type)}
@@ -142,11 +139,9 @@
   .vr-tools .vr-btn {padding-inline:9px}
   .vr-page,.vr-impact,.vr-mist-trigger {font-size:16px}
   .vr-station,.vr-tile,.vr-node {font-size:12px; padding-inline:5px}
-  .vr-grid,.vr-pair {gap:5px}
+  .vr-grid {gap:5px}
   .vr-card {padding:6px; font-size:12px}
   .vr-card strong {font-size:14px}
-  .vr-pair article {font-size:14px; line-height:1.7}
-  .vr-pair h3 {font-size:15px}
   .vr-band span {margin-left:5px}
   .vr-route {width:100%}
   .vr-hop {font-size:13px}
@@ -162,3 +157,25 @@
   .vr-caption {font-size:12px}
   .vr-page {padding:4%; font-size:15px}
 }
+.vr-pane:has(.vr-pair) .vr-body {height:auto;min-height:364px}
+.vr-pair {display:grid;align-content:center;padding:0 clamp(18px,7cqw,48px);min-height:295px}
+.vr-pair article {max-width:min(86%,22em);font:15px/1.8 var(--type)}
+.vr-pair article:last-child {justify-self:end;text-align:right}
+.vr-pair article h3 {font:500 clamp(19px,4cqw,25px)/1.6 var(--type);margin-bottom:3px}
+.vr-pair .vr-gap {border:0;cursor:pointer;padding:0;height:96px;background:none;color:var(--moss);font:15px var(--type);letter-spacing:.12em}
+.vr-gap:focus-visible {outline:2px solid var(--moss);outline-offset:-3px}
+.vr-gap:hover span {text-decoration:underline;text-underline-offset:6px}
+.vr-question {border-left:2px solid var(--moss);padding:8px 14px;font:14px/1.9 var(--type);margin:0 auto;max-width:36em}
+@container vr (max-width:500px) {
+  .vr-pair .vr-gap {height:80px}
+  .vr-pair article {font-size:13px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .vr-pair {--shift:clamp(16px,5cqw,30px)}
+  .vr-pair article {animation:vr-approach var(--approach) ease-out both}
+  .vr-pair article:first-child {--approach-x:calc(-1 * var(--shift))}
+  .vr-pair article:last-child {--approach-x:var(--shift)}
+  .vr-gap {animation:vr-wait var(--approach) step-end both}
+}
+@keyframes vr-approach {from{transform:translate(var(--approach-x),calc(var(--approach-x) * .35));opacity:.25}to{transform:none;opacity:1}}
+@keyframes vr-wait {from{visibility:hidden}to{visibility:visible}}
