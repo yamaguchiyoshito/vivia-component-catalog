@@ -47,7 +47,7 @@
 | [星と星群](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/level-5--stars) | Reader 星空 ・ Reader 銀河 | 二つの星を自分で結ぶ表現と、すでにある関係を見渡す表現。 |
 | [時間の断面](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/level-5--layers) | Reader 堆層 ・ App 関心の手帖・時点比較 | 積み重なった記録を、地層と稜線という二つの断面から見る。 |
 | [島と庭](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/level-5--land) | Reader 浮島 ・ Reader 庭 | 知識のまとまりを海に浮かぶ島と、庭に据えた石で表す。 |
-| [背表紙と紙面](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/level-5--order) | Reader 書架 ・ Reader 発見 | 棚に並べて選ぶ。見開きに置いて比べる。配置が読み方を変える。 |
+| [選ぶ棚と偶然の組](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/level-5--order) | Reader 書架 ・ Reader 発見 | 棚から一冊を選ぶ場合と、偶然の二つに出会う場合で、読む人の最初の行動が変わる。 |
 
 ## 06　画面
 
@@ -72,7 +72,7 @@
 | Reader | [書架](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-reader--shoka) | 一冊の抜粋 | 背表紙の連なり | 背表紙を選び、手前の紙片を読み替える。 |
 | Reader | [道筋](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-reader--trail) | 経由地の送り | 記事間の経路 | 前後の地点へ移り、つながりを順に確かめる。 |
 | Reader | [浮島](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-reader--islands) | 接続の仮置き | 孤島と接続候補 | 候補を替えて点線を結ぶ。作例の外には保存されない。 |
-| Reader | [発見](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-reader--discovery) | 対照する記事 | 二つの紙面 | 片方を固定して読み比べ、新しい起点を選ぶ。 |
+| Reader | [発見](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-reader--discovery) | 二つの間のボタン | 衝突の手前の余白 | 「ぶつける」で問いの見本を表示します。クリップボードには書き込みません。 |
 | Reader | [観測](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-reader--observe) | 観測期間の切替 | 日別の横棒 | 期間を切り替えて、合成した集計の違いを確認する。 |
 | App | [関心の手帖・時点比較](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-app--app-timeline) | 時点切り替え | 重なる稜線 | 日付を選び、見出しと手がかりの数を見比べてください。 |
 | App | [候補の保留と再開](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/screen-app--app-review) | 候補の状態と判断 | 見開きの手帖 | 「保留する」から「再開する」へ進み、承認後の見直しも試せます。 |
@@ -84,7 +84,7 @@
 | 作例 | 関連画面 | 確認すること |
 |---|---|---|
 | [表紙から一節へ](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/level-7--read) | LP 表紙 → LP 二つの読み方 → Reader 試読 | 表紙から「読む」を選び、試読で一節を開く。 |
-| [雨景から再発見へ](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/level-7--encounter) | LP 二つの読み方 → Reader 雨景 → Reader 試読 → Reader 発見 | 雨に混じる題名を見つけ、一節を読み、別の記事と並べてみる。 |
+| [雨景から再発見へ](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/level-7--encounter) | LP 二つの読み方 → Reader 雨景 → Reader 試読 → Reader 発見 | 雨に混じる題名を見つけ、一節を読む。発見では、直前の記事を起点にせず、偶然の組に出会う。 |
 | [話題をたどる](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/level-7--wander) | Reader 地図 → Reader 路線 → Reader 道筋 → Reader 書架 | 話題のまとまりを選び、記事同士の関係をたどり、一冊を読み返す。 |
 | [判断を保留して再開する](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/level-7--resume) | App 関心の手帖・時点比較 → App 候補の保留と再開 | 手がかりの変化を読み、判断をいったん保留してから再開する。 |
 | [転記の前に確かめる](https://yamaguchiyoshito.github.io/vivia-component-catalog/?path=/story/level-7--keep) | LP 転記の導入 → Capture 会話と図の転記プレビュー | 導入手順から、会話と図の転記範囲の確認まで。実際の送信は行わない。 |

@@ -35,11 +35,11 @@ const expressions = [
   ['stars','星と星群','sky','galaxy','二つの星を自分で結ぶ表現と、すでにある関係を見渡す表現。'],
   ['layers','時間の断面','strata','app-timeline','積み重なった記録を、地層と稜線という二つの断面から見る。'],
   ['land','島と庭','islands','garden','知識のまとまりを海に浮かぶ島と、庭に据えた石で表す。'],
-  ['order','背表紙と紙面','shoka','discovery','棚に並べて選ぶ。見開きに置いて比べる。配置が読み方を変える。']
+  ['order','選ぶ棚と偶然の組','shoka','discovery','棚から一冊を選ぶ場合と、偶然の二つに出会う場合で、読む人の最初の行動が変わる。']
 ]
 const paths = [
   ['read','表紙から一節へ',['cover','routes','shidoku'],'表紙から「読む」を選び、試読で一節を開く。'],
-  ['encounter','雨景から再発見へ',['routes','rain','shidoku','discovery'],'雨に混じる題名を見つけ、一節を読み、別の記事と並べてみる。'],
+  ['encounter','雨景から再発見へ',['routes','rain','shidoku','discovery'],'雨に混じる題名を見つけ、一節を読む。発見では、直前の記事を起点にせず、偶然の組に出会う。'],
   ['wander','話題をたどる',['map','rail','trail','shoka'],'話題のまとまりを選び、記事同士の関係をたどり、一冊を読み返す。'],
   ['resume','判断を保留して再開する',['app-timeline','app-review'],'手がかりの変化を読み、判断をいったん保留してから再開する。'],
   ['keep','転記の前に確かめる',['install','capture-preview'],'導入手順から、会話と図の転記範囲の確認まで。実際の送信は行わない。']

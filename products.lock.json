@@ -1,10 +1,10 @@
 {
   "reader": {
-    "revision": "383dfb9cc51eb1e652b37cf6dceb9a53ceb7ffcc",
-    "stories": "9568cdba463f6c9ae81eec8d04e6638e3096e7e4",
-    "storiesSha256": "9874e64d4ff6bc23ad7e45b7a774d1ab4754c9b2efc2b6187832a447931ac8c9",
+    "revision": "db51920309750a91e54295a8d1ffd1c73200dc30",
+    "stories": "9bed145db97e8eef05382acc43f41c3a270eb67f",
+    "storiesSha256": "c45b4409fe3733321c0cfb2058732e5cf4d3d68a14ab8465af703a2ea81faf72",
     "sha256": {
-      "apps/reader/src/app/experiences.js": "c5583da2b71a6a3895695fd858631cb2625b5e8aade79eb6a4ecf24788e96b2c",
+      "apps/reader/src/app/experiences.js": "103641f127fe810434688fd8522b1445e80331554d03354791f1e3a0139d9a13",
       "apps/reader/src/experiences/reading/index.js": "fefc32b68387f48b2cb341d1c2ec8eaac5164f5334da60777f4c6c73a6f23a88",
       "apps/reader/src/experiences/rail/index.js": "3cef31eeab432d950df5af41e227fa6472c4ca8477afd7acdad4aaa82af9a0cd",
       "apps/reader/src/experiences/map/index.js": "8e94318d835174abf2717c15df7a82a12fb6b39d9e2879e8d4f4b7915d28d172",
@@ -21,7 +21,7 @@
       "apps/reader/src/experiences/shelf/index.js": "07a4e64188b15a2c7deec759f3dd7b95af28cedec9eca9efb03dac7724b89327",
       "apps/reader/src/experiences/trail/index.js": "d05b77bb59ee3e0051c43c0fc3aa3025a9aedfe3512268bf288efdcd731bff15",
       "apps/reader/src/experiences/islands/index.js": "5a81b3c2789d199d2530a7ecb0db6bf2a796ea195041795489e6400fb58891ee",
-      "apps/reader/src/experiences/discovery/index.js": "92569c83c1b1dc019dc6fa0bf3406d73530a50e318e52de8991f9e90f2f716a6",
+      "apps/reader/src/experiences/discovery/index.js": "18fc9f54eebb2bc1d324a80521e21463fede90e9c6c55bab5b92fbd340b9fa5b",
       "apps/reader/src/experiences/observe/index.js": "c2cf18efd43854f5f8a424c52834d06cb8fda0aaa0cc1d2ff5c8bd48494c118a"
     }
   },

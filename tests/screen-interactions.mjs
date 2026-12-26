@@ -132,12 +132,32 @@ const reader = {
   async discovery(find, press) {
     const titles = find('.vr-pair h3')
     const before = await titles.allTextContents()
+    const question = find('.vr-question')
+    assert.equal(before.length,2)
+    assert.ok(await find('[data-vr-key=prev]').isDisabled())
+    assert.equal(await find('.vr-pair').evaluate(e=>e.style.getPropertyValue('--approach')),'2400ms')
+    const gap=find('.vr-gap')
+    assert.equal(await gap.evaluate(el=>{
+      const [wait]=el.getAnimations()
+      wait.currentTime=1200
+      return getComputedStyle(el).visibility
+    }),'hidden')
+    await find('.vr-pair').evaluate(el=>Promise.all(el.getAnimations({subtree:true}).map(a=>a.finished)))
+    assert.ok(await gap.isVisible())
+    assert.ok(await question.isHidden())
+    const position = await titles.first().boundingBox()
+    await press('collide')
+    assert.deepEqual(await titles.allTextContents(),before)
+    assert.equal((await titles.first().boundingBox()).y,position.y)
+    assert.ok(await question.isVisible())
+    assert.match(await question.textContent(),/かみ合わない/)
     await press('next')
-    const after = await titles.allTextContents()
-    assert.equal(after[0], before[0])
-    assert.notEqual(after[1], before[1])
-    await press('origin')
-    assert.equal(await titles.first().textContent(), after[1])
+    assert.equal(await find('.vr-pair').evaluate(e=>e.style.getPropertyValue('--approach')),'900ms')
+    assert.ok(await question.isHidden())
+    assert.notDeepEqual(await titles.allTextContents(),before)
+    await press('prev')
+    assert.deepEqual(await titles.allTextContents(),before)
+    assert.equal(await find('.vr-pair').evaluate(e=>e.style.getPropertyValue('--approach')),'0ms')
   },
   async observe(find, press) {
     await press('long')
