@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kindle 読書ノート | vivia</title>
+<style>
+@import url("vivia-controls.css") layer(vivia-ui);
+:root {
+  --vds-color-control-border:#b3c6bf;
+  --vds-radius-control:6px;
+  --vds-color-panel:white;
+  --vds-color-primary:#146458;
+}
+*{box-sizing:border-box}body{margin:auto;background:#f6f6f0;color:#163831;font:15px/1.65 system-ui;max-width:1120px;padding:20px}
+h1{font-size:22px}h2{font-size:17px}
+/* Keep native keyboard focus and touch behavior on the Kindle page. */
+:is(.vv-button,.vv-input,.vv-select){touch-action:auto}
+:is(.vv-button,.vv-input,.vv-select):focus-visible{outline:revert;outline-offset:revert}
+.vv-button {
+  --vds-color-control-border:var(--vds-color-primary);
+  --vds-radius-control:8px;
+  max-width:100%;
+  padding:7px 13px;
+  margin:4px 2px;
+}
+.vv-button:not(.primary){background:white}
+.vv-primary:hover:not(:disabled){background:var(--vds-color-primary);color:white}
+.vv-button:disabled{opacity:.5}
+.vv-input,.vv-select,input[type=checkbox],textarea{padding:6px;accent-color:var(--vds-color-primary)}
+input[type=checkbox],textarea{font:inherit;color:inherit;max-width:100%;border:1px solid var(--vds-color-control-border);border-radius:var(--vds-radius-control);background:white}
+header{position:sticky;top:0;background:#f6f6f0;padding:8px 0;z-index:1;border-bottom:1px solid #bbc8bc}
+article,section,details{padding:15px;background:white;border-radius:10px;margin:12px 0}
+textarea,#title{display:block;width:100%}textarea{resize:vertical}label{margin-right:12px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}dialog{max-width:min(90%,800px);border:0;border-radius:12px}
+output{display:block;color:#9b4515;font-weight:bold}a{color:#146458}summary{cursor:pointer}
+</style>
+<script defer src="db.js"></script><script defer src="publish.js"></script><script defer src="zip.js"></script>
+<script defer src="kindle-sync.js"></script><script defer src="kindle-output.js"></script><script defer src="kindle-preview.js"></script>
+<h1>Kindle 読書ノート　→　vivia</h1>
+<header>
+<select class="vv-select" id="books" aria-label="書籍"></select>
+<button class="primary vv-button vv-primary" id="save">この本を保存</button><button class="vv-button" id="batch">未保存を順に保存</button>
+<button class="vv-button" id="retry">保存失敗分を再試行</button><button class="vv-button" id="stop" hidden>この本の後で停止</button>
+<button class="vv-button" id="zip">全冊 ZIP</button><a href="preview.html">下書き一覧</a>
+<output id="status" aria-live="polite"></output>
+</header>
+<main hidden>
+<section>
+<div id="meta"></div>
+<label>ページ名<input class="vv-input" id="title"></label>
+<label><input type="checkbox" id="cover">表紙を含める（新規ページ・ZIP）</label>
+<label id="warning"><input type="checkbox" id="accept">総数不明のため、取得内容を確認しました</label>
+<a id="link" target="_blank" rel="noopener">保存先を開く</a>
+<div id="result"></div><button class="vv-button" id="release" hidden>再開情報を破棄して編集に戻る</button>
+</section>
+<details id="preview"><summary>転記プレビュー（初回の本文）</summary><pre id="text"></pre></details>
+<button class="vv-button" id="all">全件選択</button><button class="vv-button" id="none">全件除外</button>
+<div id="items"></div><button class="vv-button" id="more">さらに50件表示</button>
+</main>
+<dialog><h2 id="heading"></h2><pre id="changes"></pre><form method="dialog">
+<button class="vv-button" value="no">変更を保留し新規のみ保存</button><button class="primary vv-button vv-primary" value="yes">変更履歴を追記して保存</button>
+</form></dialog>
+</html>

@@ -1,10 +1,10 @@
 {
   "reader": {
-    "revision": "db51920309750a91e54295a8d1ffd1c73200dc30",
-    "stories": "9bed145db97e8eef05382acc43f41c3a270eb67f",
-    "storiesSha256": "c45b4409fe3733321c0cfb2058732e5cf4d3d68a14ab8465af703a2ea81faf72",
+    "revision": "4985923bbe610add38efae6d4a556e6272554ca2",
+    "stories": "da93052b722c8b0cb8d3767092258e52ea09cc34",
+    "storiesSha256": "8073acc5f0ad8b0fc53bb559ebad9fec3065e31a6054cdb36e277ff372ed6557",
     "sha256": {
-      "apps/reader/src/app/experiences.js": "103641f127fe810434688fd8522b1445e80331554d03354791f1e3a0139d9a13",
+      "apps/reader/src/app/experiences.js": "656921558e6a4ee79500eb30b5ec733b0b43aa8622d090c3393f455db1545364",
       "apps/reader/src/experiences/reading/index.js": "fefc32b68387f48b2cb341d1c2ec8eaac5164f5334da60777f4c6c73a6f23a88",
       "apps/reader/src/experiences/rail/index.js": "3cef31eeab432d950df5af41e227fa6472c4ca8477afd7acdad4aaa82af9a0cd",
       "apps/reader/src/experiences/map/index.js": "8e94318d835174abf2717c15df7a82a12fb6b39d9e2879e8d4f4b7915d28d172",
@@ -21,14 +21,14 @@
       "apps/reader/src/experiences/shelf/index.js": "07a4e64188b15a2c7deec759f3dd7b95af28cedec9eca9efb03dac7724b89327",
       "apps/reader/src/experiences/trail/index.js": "d05b77bb59ee3e0051c43c0fc3aa3025a9aedfe3512268bf288efdcd731bff15",
       "apps/reader/src/experiences/islands/index.js": "5a81b3c2789d199d2530a7ecb0db6bf2a796ea195041795489e6400fb58891ee",
-      "apps/reader/src/experiences/discovery/index.js": "18fc9f54eebb2bc1d324a80521e21463fede90e9c6c55bab5b92fbd340b9fa5b",
+      "apps/reader/src/experiences/discovery/index.js": "514f4cc155957fa1233a5b4061dda9d4b732b085a95cd5451dda35559e16e8e2",
       "apps/reader/src/experiences/observe/index.js": "c2cf18efd43854f5f8a424c52834d06cb8fda0aaa0cc1d2ff5c8bd48494c118a"
     }
   },
   "lp": {
     "revision": "d38edfbd9fa9b9358e302d21e4fb564cc0dfb29d",
-    "stories": "48ef4ef4b5eab091111251958457649cb5b5c4c1",
-    "storiesSha256": "2179770b4c5665d72bfd89f30514b4d1b90b1f6eb105763105311a0d5f4cfba0",
+    "stories": "22fefdd745905dbf97288ade562c0329e5368e2a",
+    "storiesSha256": "4323a1cb1ed98f3efbc0ab79d15d8f5ead1633499a48370fe25f2633d64dfe7a",
     "sha256": {
       "src/index.html": "0da05ae4b932ec505decfec8cb76d0bd3b8aef20caf8ccbc296c0f0ad6714be2",
       "src/site.css": "86da6f14f8023a8554c3f695c29d7e3a31eefe1d217d460989c3fdbb313dd013",

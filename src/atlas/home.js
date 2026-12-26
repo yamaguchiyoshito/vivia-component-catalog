@@ -1,3 +1,4 @@
+import {environment} from './runtime.js'
 import {brands,studies,levels,byId,legacy,storyId,address} from './model.js'
 import './atlas.css'
 
@@ -8,7 +9,7 @@ const first = ['cover','rain','galaxy','app-timeline','map','capture-preview','r
 const featured = id=> first.includes(id)?first.indexOf(id):first.length
 const intro = ['色・余白・文字・動きの基準を、現在と前の配布版で見比べる。',
   '配布されている操作部品を、キーボードやタッチで試す。',
-  '画面から一つの操作を取り出し、状態の変化を確かめる。',
+  '製品の画面で、一つの部品の操作と状態の変化を確かめる。',
   '同じ目的を、違う画面ではどう実現しているか。',
   '時間、距離、つながりを、二つの風景で見比べる。',
   '画面を選んで、部品の動きや風景の変化を試す。',
@@ -29,10 +30,11 @@ export function gallery(root) {
       <output aria-live="polite"></output>
     </div>
     <div class="at-grid"></div>
-    <p class="at-scope">掲載する文章や記録は作例用です。LP と Reader は各作例から公開画面も開けます。App と Capture は合成例のみです。</p>
+    <p class="at-scope">LP・Reader は公開サイトを直接表示します。Capture は拡張機能の画面に架空の下書きを表示します。App はローカル版で操作できます。</p>
   </div>`
   const one=s=>root.querySelector(s)
   const search=one('input')
+  let complete=false
   let level=6,product='all'
   const lower=s=>s.normalize('NFKC').toLowerCase()
   function list(){
@@ -60,9 +62,10 @@ export function gallery(root) {
     one('.at-grid').innerHTML=rows.map(s=>{
       const primary=byId[s.items[0]]
       const id=primary?storyId(s):'vivia--'+s.id
-      const thumb=primary && !import.meta.env.DEV ?
+      const localOnly=primary&&primary.product==='app'
+      const thumb=primary && (!localOnly || complete) && !import.meta.env.DEV ?
         `<div class="at-image"><img src="./previews/${primary.id}.jpg" alt="" loading="lazy"></div>`:
-        `<div class="at-symbol" aria-hidden="true">${({tokens:'Aa　44',reading:'読む。',motion:'◷',controls:'◁　Ⅱ　▷',forms:'☑',fullscreen:'⛶'})[s.id]??esc(s.title)}</div>`
+        `<div class="at-symbol" aria-hidden="true">${({tokens:'Aa　44',reading:'読む。',motion:'◷',controls:'◁　Ⅱ　▷',forms:'☑',fullscreen:'⛶'})[s.id]??(localOnly?'ローカル版':esc(s.title))}</div>`
       const label=primary?[...new Set(s.items.map(i=>brands[byId[i].product]))].join(' · '):'vivia-ui'
       const desc=level===6?primary.expression+'　/　'+primary.component:primary?s.summary:({
         tokens:'間隔・角丸・操作領域と全44変数',reading:'読む・探す・観察するための書体',motion:'可視時間・動きの抑制・一時停止',
@@ -77,4 +80,10 @@ export function gallery(root) {
   root.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{level=+b.dataset.level;product='all';search.value='';list()})
   search.oninput=list
   list()
+  environment.then(mode=>{
+    if(!mode.local || !root.isConnected) return
+    complete=mode.complete
+    one('.at-scope').textContent=complete?'4製品の実装を使用。App・Capture は架空のデータで動作し、外部への転記は行いません。':'LP・Reader の検証版を表示しています。Capture は拡張機能の画面を使い、App はローカルの4製品版で開けます。'
+    list()
+  })
 }

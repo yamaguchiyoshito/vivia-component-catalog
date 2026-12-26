@@ -8,13 +8,14 @@
   },
   "scripts": {
     "materialize": "node tools/materialize.mjs",
-    "storybook": "storybook dev -p 6006 --no-open --disable-telemetry",
-    "build": "storybook build --disable-telemetry && node tools/relative-paths.mjs",
+    "storybook": "node tools/capture-runtime.mjs && storybook dev -p 6006 --no-open --disable-telemetry",
+    "build": "node tools/capture-runtime.mjs && storybook build --disable-telemetry && node tools/relative-paths.mjs",
     "test": "node tools/products.mjs check && node tools/stories.mjs --check && node --test tests/*.test.mjs",
-    "verify": "node tests/catalog.browser.mjs && node tests/atlas.browser.mjs",
+    "verify": "node tests/catalog.browser.mjs && node tests/atlas.browser.mjs && node tests/parity.mjs",
     "stories": "node tools/stories.mjs --write",
     "previews": "node tools/previews.mjs",
-    "products": "node tools/products.mjs materialize"
+    "products": "node tools/products.mjs materialize",
+    "sites": "node tools/sites.mjs"
   },
   "devDependencies": {
     "@storybook/html-vite": "10.2.8",

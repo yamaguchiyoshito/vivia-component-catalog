@@ -25,6 +25,24 @@ jobs:
       - name: Verify pinned vivia-ui releases
         run: npm run materialize
       - run: npm run products
+      - name: Read reviewed public product revisions
+        id: revisions
+        run: |
+          echo "reader=$(node -p "require('./products.lock.json').reader.revision")" >> "$GITHUB_OUTPUT"
+          echo "lp=$(node -p "require('./products.lock.json').lp.revision")" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: yamaguchiyoshito/vivia-reader
+          ref: ${{ steps.revisions.outputs.reader }}
+          path: .products/reader
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: yamaguchiyoshito/vivia-lp
+          ref: ${{ steps.revisions.outputs.lp }}
+          path: .products/lp
+          persist-credentials: false
+      - run: npm run sites
       - name: Prepare Chromium and check Japanese fonts
         run: |
           npx playwright install --with-deps --only-shell chromium

@@ -31,7 +31,7 @@
 .at-grid .at-card{display:block;text-decoration:none;min-width:0}
 .at-image,.at-symbol{aspect-ratio:1.85;background:var(--tint);position:relative;overflow:hidden;isolation:isolate;border-radius:4px;display:grid;place-items:center}
 .at-image:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px #334c3933;pointer-events:none}
-.at-image img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.at-image img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center 45%}
 .at-symbol{font:38px var(--serif);color:var(--accent);background:radial-gradient(ellipse at 15% 5%, var(--surface), transparent 74%),var(--tint)}
 .at-caption{display:grid;grid-template-columns:1fr;gap:2px;margin-top:12px}
 .at-caption small{font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:.15em;font-weight:650}
@@ -50,9 +50,17 @@
 .at-tools{margin:18px 0 12px;gap:8px 16px}
 .at-tools span{margin-right:auto;letter-spacing:.04em}
 .atlas .at-tools button{font-size:13px;padding:6px 14px}
-.atlas .at-tools button.at-live{background:var(--accent);color:var(--paper)}
 .at-tools a{display:inline-flex;align-items:center;min-height:44px}
-.at-frame iframe{box-sizing:border-box;border:1px solid var(--rule);width:100%;height:76vh;min-height:460px;display:block;background:white}
+
+.at-product{width:100%;height:clamp(510px,79vh,1100px);display:block;border:0;background:white;outline:1px solid var(--rule);color-scheme:normal}
+.at-private{padding:clamp(24px,6vw,80px);background:var(--tint);line-height:1.8}
+.at-private b{font:500 25px var(--serif)}
+.at-private p{max-width:32em;margin:10px 0 24px}
+.atlas[data-expanded=true] :is(.mast,.at-lead,.at-content>:not(.at-demo),footer){display:none}
+.atlas[data-expanded=true] .shell{margin:0;width:100%;max-width:none;padding:0}
+.atlas[data-expanded=true] .at-product{height:100vh;min-height:0;outline:0}
+.at-pair section{min-width:0}
+
 .at-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--rule);margin:22px 0;padding:18px 0;gap:14px}
 .at-fields dt{font-size:12px;color:var(--muted);letter-spacing:.12em}
 .at-fields dd{margin:4px 0 0;font:18px/1.6 var(--serif)}
@@ -64,24 +72,6 @@
 .at-pair-title{margin:10px 0;font-size:14px}
 .at-pair-title strong{font-size:13px;font-weight:500}
 .at-progress{margin:16px 0;color:var(--muted)}
-.at-isolated {background:var(--tint);padding:clamp(15px,4vw,45px);display:grid;place-items:center}
-.at-part{padding:clamp(15px,4vw,42px);background:var(--surface);width:min(100%,560px);font:18px/1.9 var(--serif)}
-.at-part h3{font:500 24px/1.5 var(--serif);margin:0 0 16px}
-.at-part .at-buttons{margin-top:24px;font-family:system-ui,sans-serif}
-.at-part figure{margin:12px 0}.at-part svg{max-width:100%}
-.at-part output{display:block;min-height:44px}
-.at-light{aspect-ratio:2.1;background:var(--photo) center/cover;isolation:isolate;position:relative}
-.at-light:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 28% 40%,#fff3b0cf,transparent 64%);animation:at-lux 4s ease-in-out infinite alternate}
-.at-light.paused:after{animation-play-state:paused}
-@keyframes at-lux{from{opacity:.07}to{opacity:.94}}
-.at-depth{display:flex;justify-content:space-around;background:#133036;padding:20px 6px;color:#fff7d5}
-.at-depth span{writing-mode:vertical-rl;font:17px/1.12 var(--serif);letter-spacing:3px;opacity:.45;filter:blur(2px)}
-.at-depth span:nth-child(2n){padding-top:36px}
-.at-depth span.clear{opacity:1;filter:none}
-@media(prefers-reduced-motion:reduce){
-  .at-light:after{animation:none;opacity:.8}
-  .at-light.paused:after{opacity:0}
-}
 @media(max-width:940px){
   .at-index .at-levels{justify-content:start;gap:0 20px}
   .at-index .at-levels button{min-height:44px;padding:7px 0;font-size:13px}
@@ -104,7 +94,6 @@
   .at-tools{gap:6px 10px}
   .at-tools span{width:100%}
   .atlas .at-tools button{padding:5px 9px;font-size:12px}
-  .at-part .at-buttons button{padding:6px 10px}
   .atlas .mast{gap:8px}
   .atlas .mast a{font-size:13px;gap:10px}
   .atlas .switch button{padding:0 12px}
